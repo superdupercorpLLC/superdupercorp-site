@@ -1,0 +1,14 @@
+{
+  "enabledPlugins": {
+    "vercel@synced": false,
+    "Notion@synced": false,
+    "brand-voice@synced": false,
+    "marketing@synced": false,
+    "data@synced": false,
+    "productivity@synced": false,
+    "ease-os@synced": false,
+    "cowork-plugin-management@synced": false,
+    "postiz@synced": false,
+    "make-poster@synced": false
+  }
+}
