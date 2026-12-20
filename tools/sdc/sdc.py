@@ -716,11 +716,11 @@ For each folder:
    - `summary`: one sentence, max 240 characters, describing what it is.
    - `body`: 1–3 short paragraphs. Describe only what you can see or what the source says.
      Never invent results, awards, metrics, quotes or client names.
-3. Set `"ready": true` when done. If you can't tell what it is, set `"ready": false` and add a `"question"` for MaxP.
+3. Set `"ready": true` when done. If you can't tell what it is, set `"ready": false` and add a `"question"` for Max.
 
 Then run:  sdc drafts push "{folder}"
 
-Nothing gets published by this. MaxP reviews every draft in the admin and publishes it there.
+Nothing gets published by this. Max reviews every draft in the admin and publishes it there.
 """
 
 def drafts_pull(site, folder):

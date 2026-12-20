@@ -1,6 +1,6 @@
 # SUPER DUPER CORP — website
 
-A portfolio and archive site for SUPER DUPER CORP LLC (MaxP Goodwin).
+A portfolio and archive site for SUPER DUPER CORP LLC (Max P. Goodwin).
 It's plain PHP with no database. Everything is stored in `/data` as JSON files and media goes in `/uploads`. It runs on any cPanel / shared host with PHP 8.0 or newer.
 
 ## Put it live (Flashcloud shared hosting / cPanel, ~15 minutes)
