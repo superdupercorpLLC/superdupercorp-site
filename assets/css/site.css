@@ -122,11 +122,13 @@ a { color: inherit; }
 
 /* categories */
 .cats__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 3px solid var(--ink); }
-.cat { padding: 24px 20px 28px; text-decoration: none; border-right: 3px solid var(--ink); display: flex; flex-direction: column; gap: 10px; min-height: 280px; transition: background .15s; }
+.cat { padding: 24px 20px 28px; text-decoration: none; border-right: 3px solid var(--ink); display: flex; flex-direction: column; gap: 10px; min-height: 280px; transition: background .15s; container-type: inline-size; }
 .cat:last-child { border-right: 0; }
 .cat:hover { background: var(--cc); }
 .cat__n { font: 700 14px var(--mono); }
-.cat__l { font-size: clamp(24px, 2.6vw, 42px); margin-top: auto; overflow-wrap: anywhere; }
+/* Sized to the tile, not the window: at wdth 125 the longest label ("Commercial") is about 9em wide,
+   so 10.5cqi keeps every word whole. */
+.cat__l { font-size: clamp(16px, 10.5cqi, 42px); margin-top: auto; overflow-wrap: break-word; }
 .cat__d { font-size: 15px; line-height: 1.4; max-width: 30ch; }
 
 /* clients */
