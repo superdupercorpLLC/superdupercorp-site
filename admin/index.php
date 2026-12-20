@@ -70,6 +70,13 @@ admin_head('Work', 'work');
   </div>
 </div>
 
+<?php if (is_file(UPLOAD_DIR . '/import/pack.json')): ?>
+<div class="note">
+  <span><b>A media pack is waiting.</b> New images and videos for your projects are uploaded and ready to add.</span>
+  <a class="btn btn--small" href="<?= url('admin/mediapack.php') ?>">Review & add</a>
+</div>
+<?php endif; ?>
+
 <?php if ($hasSamples): ?>
 <form method="post" class="note">
   <?= csrf_field() ?><input type="hidden" name="action" value="delete_samples">

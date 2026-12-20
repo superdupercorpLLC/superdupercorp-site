@@ -126,6 +126,8 @@ legend { font: 900 20px "Archivo"; font-variation-settings: "wdth" 125; text-tra
 .orderbar { position: sticky; bottom: 12px; z-index: 5; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 12px 14px; margin-top: 16px; }
 .orderbar[hidden] { display: none; }
 .order-reset { margin-top: 18px; }
+.packlist { list-style: none; margin: 16px 0 0; padding: 0; }
+.packlist li { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 10px 0; border-bottom: 1px solid var(--ink); }
 .tag { font: 700 11px var(--mono); text-transform: uppercase; font-style: normal; border: 2px solid var(--ink); padding: 3px 6px; background: var(--paper); }
 .tag--published { background: var(--green); }
 .tag--draft { background: #ddd; }
@@ -162,3 +164,4 @@ legend { font: 900 20px "Archivo"; font-variation-settings: "wdth" 125; text-tra
 .gal__img { position: relative; background: var(--ink); }
 .gal__badge { position: absolute; left: 6px; top: 6px; font: 700 11px var(--mono); font-style: normal; background: var(--yellow); border: 2px solid var(--ink); padding: 2px 5px; }
 .gal__opts select { font: 400 12px var(--mono); padding: 3px 4px; width: auto; }
+.flash code { font: 400 13px var(--mono); background: #fff; color: var(--ink); padding: 1px 4px; }
