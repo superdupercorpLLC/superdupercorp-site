@@ -24,6 +24,15 @@ define('ROOT', dirname(__DIR__));
 })();
 define('UPLOAD_DIR', ROOT . '/uploads');
 
+// Pages change whenever the owner saves in Admin, so caches (the host's Cloudflare, browsers) must ask
+// the server each time instead of showing a copy for hours. Images, CSS and JS stay cached (.htaccess).
+// CDN-Cache-Control / Cloudflare-CDN-Cache-Control speak to the CDN only and override its own TTLs.
+if (PHP_SAPI !== 'cli' && !headers_sent()) {
+    header('Cache-Control: no-cache, max-age=0, must-revalidate');
+    header('CDN-Cache-Control: no-store');
+    header('Cloudflare-CDN-Cache-Control: no-store');
+}
+
 const CATEGORIES = [
     'personal'  => ['label' => 'Personal & Art', 'short' => 'Art',       'color' => '#ff3b1f'],
     'commercial'=> ['label' => 'Commercial',     'short' => 'Commercial','color' => '#ffd400'],
