@@ -39,11 +39,13 @@ page_head('Work', 'The full archive of ' . setting('studio_name', 'SUPER DUPER C
 
 <section class="works" data-works data-view="grid">
   <?php
-  $lastYear = null;
+  // Cards come in the site order (set in Admin). Each year gets one heading; the Archive view
+  // (site.js) regroups cards under these headings by year.
+  $seenYears = [];
   foreach ($works as $w):
     $hay = strtolower(implode(' ', [$w['title'] ?? '', $w['client'] ?? '', $w['agency'] ?? '', $w['summary'] ?? '', implode(' ', $w['disciplines'] ?? [])]));
     $y = $w['year'] ?? '';
-    if ($y !== $lastYear): $lastYear = $y; ?>
+    if (!isset($seenYears[(string) $y])): $seenYears[(string) $y] = true; ?>
       <div class="works__year" data-year="<?= e((string)$y) ?>"><?= e((string)($y ?: 'Undated')) ?></div>
     <?php endif; ?>
     <a class="card" href="<?= work_url($w) ?>"

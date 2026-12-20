@@ -42,6 +42,8 @@ code { background: #fff; border: 1px solid var(--ink); padding: 1px 5px; }
 /* login */
 .login { max-width: 440px; margin: 10vh auto; }
 .login h1 { margin-bottom: 16px; }
+.steps { margin: 0 0 18px; padding-left: 20px; display: grid; gap: 8px; line-height: 1.45; }
+.login code { font: 400 13px var(--mono); background: var(--yellow); padding: 1px 4px; }
 .stack { display: grid; gap: 14px; }
 
 /* forms */
@@ -112,6 +114,18 @@ legend { font: 900 20px "Archivo"; font-variation-settings: "wdth" 125; text-tra
 .wlist__title:hover b { text-decoration: underline; }
 .wlist__tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: end; }
 .wlist__view { text-decoration: none; font-size: 20px; text-align: center; }
+/* reorder */
+.wlist--sortable li { grid-template-columns: 58px 24px 80px 1fr auto 32px; }
+.wlist__move { display: flex; align-items: center; gap: 2px; }
+.wlist__grip { cursor: grab; font-size: 20px; line-height: 1; padding: 4px 2px; user-select: none; }
+.wlist__move button { border: 0; background: none; font: 700 14px var(--mono); padding: 4px 3px; cursor: pointer; }
+.wlist__move button:hover, .wlist__grip:hover { background: var(--yellow); }
+.wlist li.is-dragging { opacity: .45; background: var(--yellow); }
+.wlist.is-filtered .wlist__move { visibility: hidden; }
+.order-hint { margin: 0 0 6px; }
+.orderbar { position: sticky; bottom: 12px; z-index: 5; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 12px 14px; margin-top: 16px; }
+.orderbar[hidden] { display: none; }
+.order-reset { margin-top: 18px; }
 .tag { font: 700 11px var(--mono); text-transform: uppercase; font-style: normal; border: 2px solid var(--ink); padding: 3px 6px; background: var(--paper); }
 .tag--published { background: var(--green); }
 .tag--draft { background: #ddd; }
@@ -135,6 +149,9 @@ legend { font: 900 20px "Archivo"; font-variation-settings: "wdth" 125; text-tra
   .grid2, .grid3, .coverbox { grid-template-columns: 1fr; }
   .coverbox__img { max-width: 240px; }
   .wlist li { grid-template-columns: 24px 64px 1fr 28px; }
+  .wlist--sortable li { grid-template-columns: 58px 24px 64px 1fr 28px; }
+  .wlist--sortable .wlist__tags { grid-column: 4; }
+  .wlist--sortable .wlist__view { grid-column: 5; }
   .wlist__tags { grid-column: 3; justify-content: start; grid-row: 2; }
   .wlist__view { grid-row: 1; grid-column: 4; }
   .tabs__q { margin-left: 0; max-width: none; flex-basis: 100%; }

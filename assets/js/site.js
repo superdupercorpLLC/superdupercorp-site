@@ -46,7 +46,27 @@
     if (vbtn) vbtn.addEventListener('click', () => { onlyVideo = !onlyVideo; vbtn.setAttribute('aria-pressed', String(onlyVideo)); apply(); });
     q.addEventListener('input', apply);
 
+    // Grid follows the order set in Admin; Archive reads like a timeline, grouped by year (newest first).
+    const yearOf = el => parseInt(el.dataset.y, 10) || 0;
+    const arrange = v => {
+      if (v === 'list') {
+        const byYear = [...cards].sort((a, b) => yearOf(b) - yearOf(a));   // stable: keeps the Admin order within a year
+        let last = null;
+        byYear.forEach(c => {
+          if (c.dataset.y !== last) {
+            last = c.dataset.y;
+            const h = years.find(y => y.dataset.year === last);
+            if (h) wrap.insertBefore(h, empty);
+          }
+          wrap.insertBefore(c, empty);
+        });
+      } else {
+        cards.forEach(c => wrap.insertBefore(c, empty));
+      }
+    };
+
     const setView = v => {
+      arrange(v);
       wrap.dataset.view = v;
       filters.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
       store('sdc-view', v);
