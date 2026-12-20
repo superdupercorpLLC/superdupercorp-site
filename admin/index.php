@@ -10,6 +10,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($act === 'delete_samples') {
         $works = array_values(array_filter($works, fn($w) => empty($w['sample'])));
         flash('Sample projects removed.');
+    } elseif ($act === 'reorder') {
+        // Every project gets its position from the list as dragged; anything missing keeps its place after them.
+        $pos = array_flip(array_values(array_filter((array)($_POST['order'] ?? []), 'is_string')));
+        $n = count($pos);
+        foreach ($works as &$w) $w['order'] = $pos[$w['id']] ?? $n++;
+        unset($w);
+        flash('Order saved. The site now shows your work in this order.');
+    } elseif ($act === 'reset_order') {
+        foreach ($works as &$w) unset($w['order']);
+        unset($w);
+        flash('Order reset: newest year first.');
     } else {
         $n = 0;
         foreach ($works as &$w) {
@@ -40,7 +51,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $works = all_works();
-usort($works, fn($a, $b) => [(int)($b['year'] ?? 0), $b['updated'] ?? ''] <=> [(int)($a['year'] ?? 0), $a['updated'] ?? '']);
+usort($works, 'compare_works');   // same order as the public site
+$hasOrder = (bool) array_filter($works, fn($w) => isset($w['order']));
 $status = $_GET['s'] ?? 'all';
 $counts = ['all' => count($works), 'published' => 0, 'draft' => 0, 'todo' => 0];
 foreach ($works as $w) { $counts[$w['status'] ?? 'draft']++; if (!empty($w['needs_details']) || !empty($w['ai_suggested'])) $counts['todo']++; }
@@ -89,9 +101,20 @@ admin_head('Work', 'work');
   <?php if (!$works): ?>
     <p class="empty">Nothing here yet. <a href="<?= url('admin/edit.php') ?>">Add your first project</a> or <a href="<?= url('admin/import.php') ?>">bulk import a folder of work</a>.</p>
   <?php endif; ?>
-  <ul class="wlist" data-table>
+  <?php $sortable = $status === 'all' && count($works) > 1; ?>
+  <?php if ($sortable): ?>
+    <p class="hint order-hint">Drag <b>⠿</b> (or use ↑ ↓) to set the order of your work. The home page, the Work page and “Next project” follow it. <?= $hasOrder ? '' : 'Right now it’s newest year first.' ?></p>
+  <?php endif; ?>
+  <ul class="wlist<?= $sortable ? ' wlist--sortable' : '' ?>" data-table<?= $sortable ? ' data-sortable' : '' ?>>
     <?php foreach ($works as $w): $thumb = $w['cover']['thumb'] ?? ''; ?>
-      <li data-hay="<?= e(strtolower(($w['title'] ?? '') . ' ' . ($w['client'] ?? '') . ' ' . ($w['year'] ?? ''))) ?>">
+      <li data-id="<?= e($w['id']) ?>" data-hay="<?= e(strtolower(($w['title'] ?? '') . ' ' . ($w['client'] ?? '') . ' ' . ($w['year'] ?? ''))) ?>">
+        <?php if ($sortable): ?>
+          <span class="wlist__move">
+            <span class="wlist__grip" draggable="true" title="Drag to reorder" aria-hidden="true">⠿</span>
+            <button type="button" data-move="-1" aria-label="Move <?= e($w['title']) ?> up">↑</button>
+            <button type="button" data-move="1" aria-label="Move <?= e($w['title']) ?> down">↓</button>
+          </span>
+        <?php endif; ?>
         <input type="checkbox" name="ids[]" value="<?= e($w['id']) ?>" aria-label="Select <?= e($w['title']) ?>">
         <a class="wlist__thumb" href="<?= url('admin/edit.php?id=' . e($w['id'])) ?>" style="--cc:<?= e(cat_color($w['category'] ?? '')) ?>">
           <?php if ($thumb): ?><img src="<?= e(media_url($thumb)) ?>" alt="" loading="lazy"><?php endif; ?>
@@ -112,4 +135,21 @@ admin_head('Work', 'work');
     <?php endforeach; ?>
   </ul>
 </form>
+
+<?php if ($sortable): ?>
+<form method="post" class="orderbar" data-orderbar hidden>
+  <?= csrf_field() ?><input type="hidden" name="action" value="reorder">
+  <span><b>New order not saved yet.</b></span>
+  <span class="row">
+    <button class="btn">Save order</button>
+    <a class="btn btn--ghost btn--small" href="<?= url('admin/') ?>">Cancel</a>
+  </span>
+</form>
+<?php if ($hasOrder): ?>
+<form method="post" class="order-reset">
+  <?= csrf_field() ?><input type="hidden" name="action" value="reset_order">
+  <button class="btn btn--ghost btn--small" data-confirm="Forget your custom order and show newest year first?">Reset to newest first</button>
+</form>
+<?php endif; ?>
+<?php endif; ?>
 <?php admin_foot();

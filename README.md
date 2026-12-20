@@ -37,6 +37,14 @@ Keep MP4 uploads for short clips.
 - **Admin → Work**: tick projects, then publish, unpublish, feature on the home page, or delete.
 - **Admin → Site copy**: every other word on the site (tagline, studio statement, bio, services, clients, timeline, email, socials) plus the founder photo.
 - **Admin → Inbox**: contact form messages, also emailed to the address in Site copy.
+- **Order of work**: in **Admin → Work** (the *All* tab), drag the ⠿ handle or use ↑ ↓, then press **Save order**.
+  The home page, the Work grid and "Next project" follow it. The Work page's *Archive* view still groups by year.
+  New projects you haven't placed yet appear after the ordered ones, newest year first. **Reset to newest first** undoes it.
+
+### Lost your password?
+On the login page press **Forgot your password?** → **Make a reset code**. In cPanel **File Manager**, open
+`RESET-CODE.txt` in your site's data folder (`sdc-site-data`, next to `sdc-site`, not inside it), type the code
+with a new password. The code works for one hour. Your work, site copy and uploader keys are kept.
 
 Images are resized automatically: 2400px for full size and 1000px for thumbnails, saved as WebP.
 

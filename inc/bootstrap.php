@@ -81,8 +81,18 @@ function all_works(): array { return read_json('works', []); }
 
 function published_works(): array {
     $w = array_filter(all_works(), fn($x) => ($x['status'] ?? 'draft') === 'published');
-    usort($w, fn($a, $b) => [(int)($b['year'] ?? 0), $b['created'] ?? ''] <=> [(int)($a['year'] ?? 0), $a['created'] ?? '']);
+    usort($w, 'compare_works');
     return array_values($w);
+}
+
+/**
+ * Site order: projects placed by hand in Admin → Work come first, in that order.
+ * Anything not placed yet (new uploads) follows, newest year first.
+ */
+function compare_works(array $a, array $b): int {
+    $ka = isset($a['order']) ? [0, (int) $a['order'], 0, ''] : [1, 0, -(int)($a['year'] ?? 0), ''];
+    $kb = isset($b['order']) ? [0, (int) $b['order'], 0, ''] : [1, 0, -(int)($b['year'] ?? 0), ''];
+    return $ka <=> $kb ?: strcmp((string)($b['created'] ?? ''), (string)($a['created'] ?? ''));
 }
 
 function find_work(string $slug): ?array {
